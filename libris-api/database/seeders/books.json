@@ -1,0 +1,162 @@
+[
+  {
+    "gutenberg_id": 1342,
+    "title": "Pride and Prejudice",
+    "author": "Jane Austen",
+    "category": "Romansa",
+    "description": "Elizabeth Bennet dan Mr. Darcy belajar bahwa kesan pertama bisa sangat keliru.",
+    "year": 1813,
+    "total_copies": 5,
+    "read_url": "https://www.gutenberg.org/ebooks/1342"
+  },
+  {
+    "gutenberg_id": 84,
+    "title": "Frankenstein",
+    "author": "Mary Shelley",
+    "category": "Horor",
+    "description": "Seorang ilmuwan muda menciptakan makhluk hidup, lalu lari dari tanggung jawabnya.",
+    "year": 1818,
+    "total_copies": 4,
+    "read_url": "https://www.gutenberg.org/ebooks/84"
+  },
+  {
+    "gutenberg_id": 11,
+    "title": "Alice's Adventures in Wonderland",
+    "author": "Lewis Carroll",
+    "category": "Anak",
+    "description": "Alice mengejar kelinci putih dan jatuh ke dunia yang logikanya terbalik.",
+    "year": 1865,
+    "total_copies": 6,
+    "read_url": "https://www.gutenberg.org/ebooks/11"
+  },
+  {
+    "gutenberg_id": 1661,
+    "title": "The Adventures of Sherlock Holmes",
+    "author": "Arthur Conan Doyle",
+    "category": "Misteri",
+    "description": "Dua belas kasus yang dipecahkan Holmes dan dicatat oleh Dr. Watson.",
+    "year": 1892,
+    "total_copies": 4,
+    "read_url": "https://www.gutenberg.org/ebooks/1661"
+  },
+  {
+    "gutenberg_id": 2701,
+    "title": "Moby Dick",
+    "author": "Herman Melville",
+    "category": "Petualangan",
+    "description": "Kapten Ahab memburu paus putih yang pernah merenggut kakinya.",
+    "year": 1851,
+    "total_copies": 3,
+    "read_url": "https://www.gutenberg.org/ebooks/2701"
+  },
+  {
+    "gutenberg_id": 345,
+    "title": "Dracula",
+    "author": "Bram Stoker",
+    "category": "Horor",
+    "description": "Catatan harian dan surat mengungkap seorang bangsawan Transylvania yang haus darah.",
+    "year": 1897,
+    "total_copies": 4,
+    "read_url": "https://www.gutenberg.org/ebooks/345"
+  },
+  {
+    "gutenberg_id": 174,
+    "title": "The Picture of Dorian Gray",
+    "author": "Oscar Wilde",
+    "category": "Fiksi",
+    "description": "Dorian tetap muda, sementara lukisan dirinya yang menua dan memburuk.",
+    "year": 1890,
+    "total_copies": 3,
+    "read_url": "https://www.gutenberg.org/ebooks/174"
+  },
+  {
+    "gutenberg_id": 120,
+    "title": "Treasure Island",
+    "author": "R. L. Stevenson",
+    "category": "Petualangan",
+    "description": "Peta harta karun membawa Jim Hawkins berlayar bersama para bajak laut.",
+    "year": 1883,
+    "total_copies": 5,
+    "read_url": "https://www.gutenberg.org/ebooks/120"
+  },
+  {
+    "gutenberg_id": 35,
+    "title": "The Time Machine",
+    "author": "H. G. Wells",
+    "category": "Fiksi Ilmiah",
+    "description": "Seorang penjelajah waktu melihat nasib umat manusia ratusan ribu tahun ke depan.",
+    "year": 1895,
+    "total_copies": 3,
+    "read_url": "https://www.gutenberg.org/ebooks/35"
+  },
+  {
+    "gutenberg_id": 55,
+    "title": "The Wonderful Wizard of Oz",
+    "author": "L. Frank Baum",
+    "category": "Anak",
+    "description": "Dorothy terbawa angin puting beliung dan mencari jalan pulang.",
+    "year": 1900,
+    "total_copies": 4,
+    "read_url": "https://www.gutenberg.org/ebooks/55"
+  },
+  {
+    "gutenberg_id": 1260,
+    "title": "Jane Eyre",
+    "author": "Charlotte Brontë",
+    "category": "Romansa",
+    "description": "Seorang guru privat mempertahankan harga dirinya di rumah yang menyimpan rahasia.",
+    "year": 1847,
+    "total_copies": 3,
+    "read_url": "https://www.gutenberg.org/ebooks/1260"
+  },
+  {
+    "gutenberg_id": 36,
+    "title": "The War of the Worlds",
+    "author": "H. G. Wells",
+    "category": "Fiksi Ilmiah",
+    "description": "Makhluk Mars mendarat di Inggris dengan mesin perang raksasa.",
+    "year": 1898,
+    "total_copies": 4,
+    "read_url": "https://www.gutenberg.org/ebooks/36"
+  },
+  {
+    "gutenberg_id": 98,
+    "title": "A Tale of Two Cities",
+    "author": "Charles Dickens",
+    "category": "Fiksi",
+    "description": "London dan Paris di tengah gejolak Revolusi Prancis.",
+    "year": 1859,
+    "total_copies": 3,
+    "read_url": "https://www.gutenberg.org/ebooks/98"
+  },
+  {
+    "gutenberg_id": 5200,
+    "title": "Metamorphosis",
+    "author": "Franz Kafka",
+    "category": "Fiksi",
+    "description": "Gregor Samsa bangun pagi dan mendapati dirinya menjadi serangga.",
+    "year": 1915,
+    "total_copies": 2,
+    "read_url": "https://www.gutenberg.org/ebooks/5200"
+  },
+  {
+    "gutenberg_id": 113,
+    "title": "The Secret Garden",
+    "author": "Frances Hodgson Burnett",
+    "category": "Anak",
+    "description": "Taman yang terkunci bertahun-tahun mengubah dua anak yang kesepian.",
+    "year": 1911,
+    "total_copies": 4,
+    "read_url": "https://www.gutenberg.org/ebooks/113"
+  },
+  {
+    "gutenberg_id": 43,
+    "title": "Dr. Jekyll and Mr. Hyde",
+    "author": "R. L. Stevenson",
+    "category": "Misteri",
+    "description": "Seorang pengacara menyelidiki hubungan aneh dokter terhormat dengan pria keji.",
+    "year": 1886,
+    "total_copies": 3,
+    "read_url": "https://www.gutenberg.org/ebooks/43"
+  }
+]
