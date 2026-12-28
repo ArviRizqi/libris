@@ -2,23 +2,17 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Loan;
+use App\Models\Book;
 use App\Support\GutenbergText;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Str;
 
 class ReaderController extends Controller
 {
-    public function __invoke(Request $request, string $code)
+    public function __invoke(Request $request, Book $book)
     {
-        $loan = Loan::with('book')->where('code', Str::upper($code))->firstOrFail();
-
-        abort_if($loan->status() === 'dikembalikan', 403, 'Buku ini sudah dikembalikan.');
-        abort_if($loan->status() === 'terlambat', 403, 'Masa pinjam sudah habis.');
-
-        $id = $loan->book->gutenberg_id;
+        $id = $book->textId();
         abort_unless($id, 422, 'Buku ini belum punya teks digital.');
 
         $pages = GutenbergText::pages($this->text($id));
@@ -28,10 +22,33 @@ class ReaderController extends Controller
         $count = min(max($request->integer('count', 1), 1), 12);
         $leaves = array_slice($pages, $page - 1, $count);
 
+        $chapters = [];
+        $titles = [];
+        $contents = null;
+        foreach ($pages as $index => $paragraphs) {
+            if (str_starts_with($paragraphs[0], "\x01")) {
+                $title = substr($paragraphs[0], 1);
+                // Gutenberg sometimes labels the first entry of a contents list as a heading.
+                if (preg_match('/^(table of )?contents[.:]?$/i', $title)) {
+                    $contents ??= $index + 1;
+
+                    continue;
+                }
+                if (preg_match_all('/\b(?:chapter|letter|part|book)\s+(?:[ivxlcdm]+|\d+)\b/i', implode(' ', $paragraphs)) >= 3) {
+                    continue;
+                }
+                $chapters[] = $index + 1;
+                $titles[$index + 1] = $title;
+            }
+        }
+
         return [
-            'title' => $loan->book->title,
-            'author' => $loan->book->author,
-            'dueAt' => $loan->due_at->toDateString(),
+            'chapters' => $chapters,
+            'titles' => $titles,
+            'contents' => $contents,
+            'gutenbergId' => (int) $id,
+            'title' => $book->title,
+            'author' => $book->author,
             'page' => $page,
             'pages' => count($pages),
             'breaks' => GutenbergText::breaks($pages),

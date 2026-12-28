@@ -1,23 +1,24 @@
 "use client";
+import Mystery from "@/components/Mystery";
+import { Curator } from "@/components/Curator";
 import Hero from "@/components/Hero";
 import Shelf from "@/components/Shelf";
-import Marquee from "@/components/Marquee";
-import Timeline from "@/components/Timeline";
 import Mood from "@/components/Mood";
-import Guess from "@/components/Guess";
+import ReadingPass from "@/components/ReadingPass";
 
 export default function Home() {
   return (
-    <main>
+    <main id="awal">
       <div className="shell">
         <Hero />
+        <Mystery />
         <Shelf />
+        <Curator />
       </div>
-      <Marquee />
-      <Timeline />
+
       <div className="shell">
         <Mood />
-        <Guess />
+        <ReadingPass />
       </div>
     </main>
   );

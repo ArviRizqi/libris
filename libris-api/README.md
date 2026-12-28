@@ -1,6 +1,6 @@
 # Libris API (Laravel)
 
-Butuh PHP 8.3+ dan Composer (di Windows bisa lewat Laragon atau Laravel Herd).
+Butuh PHP 8.4+ dan Composer (di Windows bisa lewat Laragon atau Laravel Herd).
 
 ## Pasang
 ```
@@ -30,11 +30,10 @@ Tambah buku dari Gutendex: `php artisan libris:import 120`
 ## Endpoint (kirim header `Accept: application/json`)
 | Method | URL | Fungsi |
 |---|---|---|
-| GET | /api/books?q=&category=&available=1&per_page= | Daftar buku |
+| GET | /api/books?q=&category=&per_page= | Daftar buku |
 | GET | /api/books/{id} | Detail |
 | GET | /api/categories | Kategori |
-| POST | /api/loans (book_id, name, email) | Pinjam |
-| GET | /api/loans/{code} | Cek pinjaman |
+| GET | /api/books/{id}/read?page=1&count=1 | Baca langsung tanpa akun |
 | POST | /api/admin/login (email, password) | Dapat token |
 | POST | /api/admin/logout | Keluar |
 | GET | /api/admin/stats | Dashboard |

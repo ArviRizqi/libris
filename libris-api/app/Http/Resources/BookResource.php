@@ -11,14 +11,13 @@ class BookResource extends JsonResource
     {
         return [
             'id' => $this->id,
-            'gutenbergId' => $this->gutenberg_id,
+            'gutenbergId' => $this->resource->textId() ?? $this->gutenberg_id,
+            'audioOnly' => $this->gutenberg_id && !$this->resource->textId(),
             'title' => $this->title,
             'author' => $this->author,
             'category' => $this->category,
             'description' => $this->description,
             'year' => $this->year,
-            'total' => $this->total_copies,
-            'available' => max(0, $this->total_copies - (int) $this->active_loans_count),
             'coverUrl' => $this->cover_url,
             'readUrl' => $this->read_url,
         ];

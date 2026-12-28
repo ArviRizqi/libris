@@ -13,18 +13,14 @@ class BookController extends Controller
         $data = $request->validate([
             'q' => 'nullable|string|max:100',
             'category' => 'nullable|string|max:100',
-            'available' => 'nullable|boolean',
             'per_page' => 'nullable|integer|min:1|max:100',
         ]);
 
-        $books = Book::withActiveCount()
+        $books = Book::whereNotNull('gutenberg_id')
             ->when($data['q'] ?? null, fn ($query, $q) => $query->where(
                 fn ($w) => $w->where('title', 'like', "%{$q}%")->orWhere('author', 'like', "%{$q}%")
             ))
             ->when($data['category'] ?? null, fn ($query, $category) => $query->where('category', $category))
-            ->when($request->boolean('available'), fn ($query) => $query->whereRaw(
-                'total_copies > (select count(*) from loans where loans.book_id = books.id and returned_at is null)'
-            ))
             ->orderBy('id')
             ->paginate($data['per_page'] ?? 24)
             ->withQueryString();
@@ -34,7 +30,7 @@ class BookController extends Controller
 
     public function show(Book $book)
     {
-        return new BookResource($book->loadCount('activeLoans'));
+        return new BookResource($book);
     }
 
     public function categories()
@@ -46,7 +42,7 @@ class BookController extends Controller
     {
         $book = Book::create($request->validate($this->rules('required')));
 
-        return new BookResource($book->loadCount('activeLoans'));
+        return new BookResource($book);
     }
 
     public function update(Request $request, Book $book)
@@ -58,7 +54,7 @@ class BookController extends Controller
 
         $book->update($data);
 
-        return new BookResource($book->loadCount('activeLoans'));
+        return new BookResource($book);
     }
 
     public function destroy(Book $book)

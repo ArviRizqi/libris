@@ -1,7 +1,9 @@
+import { staticBooks } from "./staticBooks";
 const BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api";
 const cloth = ["#23463f", "#8f2f3c", "#c98a1b", "#2b3f73", "#5b3a63", "#b4532a", "#1f5f7a", "#3d3a36"];
 
 export async function api(path, { body, ...options } = {}) {
+  if (process.env.NEXT_PUBLIC_STATIC_BOOKS === "1" && path.startsWith("/books")) return staticBooks(path);
   let res;
   try {
     res = await fetch(BASE + path, {

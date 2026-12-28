@@ -1,7 +1,7 @@
 import "./globals.css";
 import Library from "@/components/Library";
 
-export const metadata = { title: "Libris", description: "Perpustakaan buku klasik" };
+export const metadata = { title: "Libris", description: "Ruang baca bebas · Baca karya klasik tanpa akun" };
 
 export default function RootLayout({ children }) {
   return (

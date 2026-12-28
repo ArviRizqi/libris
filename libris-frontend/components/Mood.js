@@ -18,16 +18,18 @@ export default function Mood() {
   useGSAP(() => {
     if (!calm()) gsap.fromTo(".deal button", { x: (i) => (1 - i) * 180, y: 60, rotation: 0, opacity: 0 }, { x: 0, y: (i) => (i === 1 ? -16 : 0), rotation: (i) => (i - 1) * 6, opacity: 1, duration: 0.6, stagger: 0.08, ease: "back.out(1.5)" });
   }, { scope: ref, dependencies: [m] });
+  const available = moods.filter(x => x.ids.some(id => books.some(b => b.gutenbergId === id)));
+  if (!available.length) return null;
   return (
-    <section ref={ref} className="mt-10 overflow-hidden rounded-2xl px-4 pt-8 pb-12 text-center text-paper transition-colors duration-500" style={{ background: moods[m].color }}>
+    <section ref={ref} className="mt-10 overflow-hidden rounded-2xl px-4 pt-8 pb-12 text-center text-paper transition-colors duration-500" style={{ background: available[m].color }}>
       <h2 className="mb-4 font-display text-[clamp(30px,5vw,44px)] font-extrabold">Lagi ingin merasa apa?</h2>
       <div className="flex flex-wrap justify-center gap-2">
-        {moods.map((x, i) => (
+        {available.map((x, i) => (
           <button key={x.name} aria-pressed={i === m} onClick={() => setM(i)} className={`rounded-full border-[1.5px] border-paper/60 px-4 py-2 text-sm font-bold ${i === m ? "bg-paper text-[#1c2230]" : ""}`}>{x.name}</button>
         ))}
       </div>
       <div className="deal mt-12 flex justify-center gap-[clamp(8px,3vw,28px)]">
-        {moods[m].ids.map((id) => {
+        {available[m].ids.map((id) => {
           const b = books.find((x) => x.gutenbergId === id);
           if (!b) return null;
           return (
